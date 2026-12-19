@@ -1,15 +1,12 @@
 class Solution {
     public int hammingWeight(int n) {
-        int c = 0;
-        long track = 1;
-        int i = 0;
-        while( (track << i) <= n){
-            // System.out.println()
-            if( (n & (track << i) ) != 0 ){
-                c++;
+        int sol = 0;
+        while(n != 0) {
+            if((n&1) != 0) {
+                sol++;
             }
-            i++;
+            n = n >> 1;
         }
-        return c;
+        return sol;
     }
 }
